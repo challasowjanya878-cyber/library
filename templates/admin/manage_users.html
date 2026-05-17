@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Users & Issues - Admin{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2>Manage Users & Issues</h2>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+    <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+        <!-- Issuances -->
+        <div style="flex: 2; min-width: 400px;">
+            <div class="card">
+                <h3 style="margin-bottom: 1.5rem;">All Book Issuances</h3>
+                {% if issued %}
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Book</th>
+                                    <th>Issue Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in issued %}
+                                    <tr>
+                                        <td>
+                                            <strong>{{ item.name }}</strong>
+                                        </td>
+                                        <td>{{ item.title }}</td>
+                                        <td>{{ item.issue_date }}</td>
+                                        <td>
+                                            {% if item.status == 'Issued' %}
+                                                <span class="badge" style="background: var(--warning); color: white;">Issued</span>
+                                            {% else %}
+                                                <span class="badge" style="background: var(--success); color: white;">Returned</span><br>
+                                                <small style="color: var(--text-muted);">{{ item.return_date }}</small>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if item.status == 'Issued' %}
+                                                <a href="{{ url_for('return_book', issue_id=item.id) }}" class="btn btn-success" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="return confirm('Mark this book as returned?');">Mark Returned</a>
+                                            {% else %}
+                                                <span style="color: var(--text-muted); font-size: 0.85rem;"><i class="fa-solid fa-check"></i> Done</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p style="color: var(--text-muted); text-align: center;">No books have been issued.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Registered Users -->
+        <div style="flex: 1; min-width: 300px;">
+            <div class="card">
+                <h3 style="margin-bottom: 1.5rem;">Registered Students</h3>
+                {% if users %}
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for student in users %}
+                                    <tr>
+                                        <td><strong>{{ student.name }}</strong></td>
+                                        <td>{{ student.email }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p style="color: var(--text-muted); text-align: center;">No students registered yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

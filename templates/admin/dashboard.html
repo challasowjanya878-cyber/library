@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Library Management System{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2>Admin Overview</h2>
+        <div>
+            <a href="{{ url_for('manage_books') }}" class="btn btn-primary"><i class="fa-solid fa-book-medical"></i> Add Book</a>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+        <div class="card" style="text-align: center; border-left: 4px solid var(--primary-color);">
+            <i class="fa-solid fa-books" style="font-size: 2rem; color: var(--text-muted); margin-bottom: 1rem;"></i>
+            <h3>{{ stats.books }}</h3>
+            <p style="color: var(--text-muted);">Total Books</p>
+        </div>
+        <div class="card" style="text-align: center; border-left: 4px solid var(--success);">
+            <i class="fa-solid fa-users" style="font-size: 2rem; color: var(--text-muted); margin-bottom: 1rem;"></i>
+            <h3>{{ stats.users }}</h3>
+            <p style="color: var(--text-muted);">Registered Students</p>
+        </div>
+        <div class="card" style="text-align: center; border-left: 4px solid var(--warning);">
+            <i class="fa-solid fa-hand-holding-hand" style="font-size: 2rem; color: var(--text-muted); margin-bottom: 1rem;"></i>
+            <h3>{{ stats.issued }}</h3>
+            <p style="color: var(--text-muted);">Currently Issued</p>
+        </div>
+    </div>
+
+    <!-- Recent Issuances -->
+    <div class="card">
+        <h3 style="margin-bottom: 1.5rem;">Recent Book Issuances</h3>
+        {% if recent_issues %}
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Book</th>
+                            <th>Issue Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for issue in recent_issues %}
+                            <tr>
+                                <td><strong>{{ issue.name }}</strong></td>
+                                <td>{{ issue.title }}</td>
+                                <td>{{ issue.issue_date }}</td>
+                                <td>
+                                    {% if issue.status == 'Issued' %}
+                                        <span class="badge" style="background: var(--warning); color: white;">Issued</span>
+                                    {% else %}
+                                        <span class="badge" style="background: var(--success); color: white;">Returned</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top: 1.5rem; text-align: center;">
+                <a href="{{ url_for('manage_users') }}" class="btn btn-secondary">View All Issuances</a>
+            </div>
+        {% else %}
+            <p style="color: var(--text-muted); text-align: center;">No books have been issued recently.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
